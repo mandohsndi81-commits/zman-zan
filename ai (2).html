@@ -1,0 +1,1439 @@
+<!DOCTYPE html>
+<html lang="ku" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>وەرگێڕێ بادینی AI | هاتیە دروست کرن ژلایێ ئاراس سندی</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Vazirmatn & Noto Sans Arabic for authentic Kurdish typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@300;400;500;600;700;800&family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Vazirmatn', 'Noto Sans Arabic', 'sans-serif'],
+                    },
+                    colors: {
+                        cyber: {
+                            dark: '#060913',
+                            card: 'rgba(15, 23, 42, 0.65)',
+                            accent: '#06b6d4',
+                            purple: '#8b5cf6',
+                            pink: '#ec4899',
+                            emerald: '#10b981'
+                        }
+                    },
+                    animation: {
+                        'spin-slow': 'spin 8s linear infinite',
+                        'pulse-glow': 'pulseGlow 3s ease-in-out infinite',
+                        'float': 'float 6s ease-in-out infinite',
+                        'scan': 'scanLine 2.5s linear infinite',
+                        'shimmer': 'shimmer 2.5s linear infinite',
+                    },
+                    keyframes: {
+                        pulseGlow: {
+                            '0%, 100%': { opacity: 1, filter: 'drop-shadow(0 0 12px rgba(6, 182, 212, 0.8))' },
+                            '50%': { opacity: 0.7, filter: 'drop-shadow(0 0 24px rgba(139, 92, 246, 0.9))' },
+                        },
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0px)' },
+                            '50%': { transform: 'translateY(-10px)' },
+                        },
+                        scanLine: {
+                            '0%': { top: '0%' },
+                            '50%': { top: '95%' },
+                            '100%': { top: '0%' },
+                        },
+                        shimmer: {
+                            '0%': { backgroundPosition: '-200% 0' },
+                            '100%': { backgroundPosition: '200% 0' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #060913;
+            color: #f8fafc;
+            overflow-x: hidden;
+            font-family: 'Vazirmatn', 'Noto Sans Arabic', sans-serif;
+        }
+
+        /* Animated Aurora Orbs */
+        .aurora-orb-1 {
+            position: fixed;
+            top: -10%;
+            right: -5%;
+            width: 45vw;
+            height: 45vw;
+            background: radial-gradient(circle, rgba(6, 182, 212, 0.18) 0%, rgba(6, 182, 212, 0) 70%);
+            border-radius: 50%;
+            filter: blur(60px);
+            z-index: -1;
+            animation: float 10s ease-in-out infinite;
+            pointer-events: none;
+        }
+
+        .aurora-orb-2 {
+            position: fixed;
+            bottom: -15%;
+            left: -10%;
+            width: 50vw;
+            height: 50vw;
+            background: radial-gradient(circle, rgba(139, 92, 246, 0.18) 0%, rgba(139, 92, 246, 0) 70%);
+            border-radius: 50%;
+            filter: blur(70px);
+            z-index: -1;
+            animation: float 14s ease-in-out infinite reverse;
+            pointer-events: none;
+        }
+
+        /* Glassmorphism Panels */
+        .glass-panel {
+            background: rgba(15, 23, 42, 0.6);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+            transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .glass-panel:hover {
+            border-color: rgba(6, 182, 212, 0.35);
+            box-shadow: 0 25px 60px rgba(6, 182, 212, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.15);
+        }
+
+        /* Signature Creator Badge Glow */
+        .creator-badge {
+            background: linear-gradient(90deg, rgba(15,23,42,0.85) 0%, rgba(30,27,75,0.85) 50%, rgba(15,23,42,0.85) 100%);
+            background-size: 200% auto;
+            border: 1px solid rgba(56, 189, 248, 0.4);
+            box-shadow: 0 0 25px rgba(6, 182, 212, 0.25), inset 0 0 12px rgba(139, 92, 246, 0.2);
+            animation: shimmer 6s linear infinite;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #060913;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(56, 189, 248, 0.3);
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgba(56, 189, 248, 0.6);
+        }
+
+        /* Voice Radar Ripples */
+        @keyframes ripple {
+            0% {
+                transform: scale(0.9);
+                opacity: 0.8;
+            }
+            100% {
+                transform: scale(2.1);
+                opacity: 0;
+            }
+        }
+        .radar-ring {
+            position: absolute;
+            inset: 0;
+            border-radius: 9999px;
+            border: 2px solid #06b6d4;
+            animation: ripple 2s cubic-bezier(0.2, 0.8, 0.2, 1) infinite;
+        }
+        .radar-ring:nth-child(2) {
+            animation-delay: 0.65s;
+            border-color: #8b5cf6;
+        }
+        .radar-ring:nth-child(3) {
+            animation-delay: 1.3s;
+            border-color: #ec4899;
+        }
+
+        /* Voice Equalizer Bars */
+        .eq-bar {
+            width: 5px;
+            border-radius: 9999px;
+            background: linear-gradient(to top, #06b6d4, #8b5cf6);
+            transition: height 0.15s ease;
+        }
+
+        /* 3D Tilt Card Effect */
+        .tilt-card {
+            transform-style: preserve-3d;
+            transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+        }
+        .tilt-card:hover {
+            transform: translateY(-5px) scale(1.015);
+            border-color: rgba(6, 182, 212, 0.5);
+            box-shadow: 0 15px 35px rgba(6, 182, 212, 0.18);
+        }
+
+        /* Tab Transition */
+        .tab-content {
+            animation: fadeSlideUp 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        @keyframes fadeSlideUp {
+            from {
+                opacity: 0;
+                transform: translateY(14px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-cyan-500/30 selection:text-cyan-200">
+
+    <!-- Particle Network Background Canvas -->
+    <canvas id="particle-canvas" class="fixed inset-0 w-full h-full pointer-events-none -z-10"></canvas>
+    <div class="aurora-orb-1"></div>
+    <div class="aurora-orb-2"></div>
+
+    <!-- TOP SIGNATURE BANNER: Created by Aras Sindi + Animated Programming Icon -->
+    <div class="w-full pt-4 px-4 flex justify-center z-30">
+        <div class="creator-badge rounded-2xl px-5 py-2.5 flex items-center gap-3.5 backdrop-blur-xl transition-transform duration-300 hover:scale-[1.02]">
+            <!-- Custom Animated Programming SVG Icon -->
+            <div class="relative w-11 h-11 flex items-center justify-center rounded-xl bg-gradient-to-br from-cyan-500/20 to-purple-600/20 border border-cyan-400/40 shadow-inner">
+                <!-- Rotating Orbit Ring -->
+                <svg class="absolute inset-0 w-full h-full animate-spin-slow text-cyan-400/50" viewBox="0 0 44 44">
+                    <circle cx="22" cy="22" r="19" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="6 6" />
+                </svg>
+                <!-- Glowing Code Brackets </> -->
+                <svg class="w-6 h-6 text-cyan-300 animate-pulse-glow relative z-10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="16 18 22 12 16 6"></polyline>
+                    <polyline points="8 6 2 12 8 18"></polyline>
+                    <line x1="14" y1="4" x2="10" y2="20" class="text-purple-400" stroke="currentColor"></line>
+                </svg>
+                <!-- Live Status Dot -->
+                <span class="absolute -top-1 -right-1 flex h-3 w-3">
+                    <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-cyan-400 opacity-75"></span>
+                    <span class="relative inline-flex rounded-full h-3 w-3 bg-cyan-500"></span>
+                </span>
+            </div>
+
+            <!-- Creator Credit Text -->
+            <div class="flex flex-col">
+                <span class="text-sm sm:text-base font-extrabold tracking-wide bg-gradient-to-l from-cyan-300 via-white to-purple-300 bg-clip-text text-transparent">
+                    هاتیە دروست کرن ژلایێ ئاراس سندی
+                </span>
+                <span class="text-[11px] text-cyan-300/80 font-medium flex items-center gap-1.5">
+                    <span class="inline-block w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+                    سیستەمێ زیرەک یێ وەرگێڕانا کوردیا بادینی (AI Engine v3.1)
+                </span>
+            </div>
+        </div>
+    </div>
+
+    <!-- MAIN HEADER & API SETTINGS -->
+    <header class="w-full max-w-7xl mx-auto px-4 sm:px-6 pt-5 pb-3 flex flex-wrap items-center justify-between gap-4 z-20">
+        <!-- App Brand -->
+        <div class="flex items-center gap-3">
+            <div class="w-12 h-12 rounded-2xl bg-gradient-to-tr from-cyan-500 via-blue-600 to-purple-600 p-[2px] shadow-lg shadow-cyan-500/25">
+                <div class="w-full h-full bg-slate-950 rounded-[14px] flex items-center justify-center">
+                    <svg class="w-7 h-7 text-cyan-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M3 5h12M9 3v2m1.048 9.5A18.022 18.022 0 016.412 9m6.088 9h7M11 21l5-10 5 10M12.751 5C11.783 10.77 8.07 15.61 3 18.129" />
+                    </svg>
+                </div>
+            </div>
+            <div>
+                <h1 class="text-xl sm:text-2xl font-black text-white tracking-tight flex items-center gap-2">
+                    وەرگێڕێ بادینی <span class="px-2 py-0.5 text-xs font-bold rounded-lg bg-cyan-500/20 text-cyan-300 border border-cyan-500/30">AI PRO</span>
+                </h1>
+                <p class="text-xs sm:text-sm text-slate-400">وەرگێڕانا هەمی زمانێن جیهانی بو کوردیا بادینی و بەروڤاژی</p>
+            </div>
+        </div>
+
+        <!-- Action Buttons: GitHub / Gemini API Key & History -->
+        <div class="flex items-center gap-2.5">
+            <button onclick="toggleHistoryDrawer()" class="glass-panel px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-slate-200 hover:text-cyan-300 flex items-center gap-2 cursor-pointer">
+                <svg class="w-4 h-4 text-purple-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+                <span>تومارا وەرگێڕانان</span>
+                <span id="history-count-badge" class="px-1.5 py-0.2 text-[11px] rounded-full bg-purple-500/30 text-purple-200">0</span>
+        <!-- Action Buttons: History -->
+        <div class="flex items-center gap-2.5">
+            <button onclick="toggleHistoryDrawer()" class="glass-panel px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-slate-200 hover:text-cyan-300 flex items-center gap-2 cursor-pointer">
+                <svg class="w-4 h-4 text-purple-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+                <span>تومارا وەرگێڕانان</span>
+                <span id="history-count-badge" class="px-1.5 py-0.2 text-[11px] rounded-full bg-purple-500/30 text-purple-200">0</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- NAVIGATION TABS (Text, Voice, Image OCR, File, Dictionary) -->
+    <nav class="w-full max-w-5xl mx-auto px-4 mt-3 mb-6 z-20">
+        <div class="glass-panel p-1.5 rounded-2xl grid grid-cols-2 sm:grid-cols-5 gap-1.5 relative">
+            <button onclick="switchTab('text')" id="tab-btn-text" class="tab-btn active-tab py-3 px-3 rounded-xl font-bold text-xs sm:text-sm flex items-center justify-center gap-2 transition-all bg-gradient-to-r from-cyan-500 to-blue-600 text-white shadow-lg shadow-cyan-500/30 cursor-pointer">
+                <svg class="w-4 h-4 sm:w-5 sm:h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
+                </svg>
+                <span>نڤیسین (Text)</span>
+            </button>
+
+            <button onclick="switchTab('voice')" id="tab-btn-voice" class="tab-btn py-3 px-3 rounded-xl font-bold text-xs sm:text-sm flex items-center justify-center gap-2 transition-all text-slate-300 hover:text-white hover:bg-white/5 cursor-pointer">
+                <svg class="w-4 h-4 sm:w-5 sm:h-5 text-pink-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 01-3-3V5a3 3 0 116 0v6a3 3 0 01-3 3z" />
+                </svg>
+                <span>دەنگ (Voice)</span>
+            </button>
+
+            <button onclick="switchTab('image')" id="tab-btn-image" class="tab-btn py-3 px-3 rounded-xl font-bold text-xs sm:text-sm flex items-center justify-center gap-2 transition-all text-slate-300 hover:text-white hover:bg-white/5 cursor-pointer">
+                <svg class="w-4 h-4 sm:w-5 sm:h-5 text-cyan-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                </svg>
+                <span>وێنە / OCR</span>
+            </button>
+
+            <button onclick="switchTab('file')" id="tab-btn-file" class="tab-btn py-3 px-3 rounded-xl font-bold text-xs sm:text-sm flex items-center justify-center gap-2 transition-all text-slate-300 hover:text-white hover:bg-white/5 cursor-pointer">
+                <svg class="w-4 h-4 sm:w-5 sm:h-5 text-emerald-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                </svg>
+                <span>فایل (Docs)</span>
+            </button>
+
+            <button onclick="switchTab('dict')" id="tab-btn-dict" class="tab-btn col-span-2 sm:col-span-1 py-3 px-3 rounded-xl font-bold text-xs sm:text-sm flex items-center justify-center gap-2 transition-all text-slate-300 hover:text-white hover:bg-white/5 cursor-pointer">
+                <svg class="w-4 h-4 sm:w-5 sm:h-5 text-amber-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+                </svg>
+                <span>فەرهەنگ و پەیڤ</span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- MAIN WORKSPACE CONTAINER -->
+    <main class="flex-1 w-full max-w-7xl mx-auto px-4 sm:px-6 pb-12 z-10">
+
+        <!-- ========================================================= -->
+        <!-- TAB 1: TEXT TRANSLATION (نڤیسین)                          -->
+        <!-- ========================================================= -->
+        <section id="section-text" class="tab-content space-y-5">
+            <!-- Language Control Bar -->
+            <div class="glass-panel rounded-2xl p-3 sm:p-4 flex flex-col sm:flex-row items-center justify-between gap-3">
+                <!-- Source Language -->
+                <div class="w-full sm:w-5/12 flex items-center gap-2">
+                    <span class="text-xs font-bold text-slate-400 whitespace-nowrap">ژ زمانێ:</span>
+                    <select id="source-lang" onchange="handleLanguageChange('source')" class="w-full bg-slate-900/90 border border-slate-700/80 text-white text-sm font-semibold rounded-xl px-3.5 py-2.5 focus:outline-none focus:border-cyan-400 transition-colors cursor-pointer">
+                        <option value="auto">دیارکرنا ئوتوماتیک (Auto Detect)</option>
+                        <option value="ku-badini">کوردیا بادینی (Badini Kurdish)</option>
+                        <option value="en" selected>ئینگلیزی (English)</option>
+                        <option value="ar">عەرەبی (العربية)</option>
+                        <option value="ku-sorani">کوردیا سۆرانی (Sorani Kurdish)</option>
+                        <option value="tr">تورکی (Türkçe)</option>
+                        <option value="de">ئەلمانی (Deutsch)</option>
+                        <option value="fr">فەرەنسی (Français)</option>
+                        <option value="es">ئیسپانی (Español)</option>
+                        <option value="fa">فارسی (فارسی)</option>
+                        <option value="ru">روسی (Русский)</option>
+                        <option value="it">ئیتالی (Italiano)</option>
+                        <option value="nl">هولەندی (Nederlands)</option>
+                        <option value="sv">سویدی (Svenska)</option>
+                        <option value="ja">ژاپۆنی (日本語)</option>
+                        <option value="ko">کۆری (한국어)</option>
+                        <option value="zh">چینی (中文)</option>
+                        <option value="hi">هیندی (हिन्दी)</option>
+                    </select>
+                </div>
+
+                <!-- Swap Button with 180deg Animation -->
+                <button onclick="swapLanguages()" id="swap-btn" title="گوهورینا ئاراستەی" class="p-3 rounded-xl bg-gradient-to-tr from-cyan-500/20 to-purple-500/20 hover:from-cyan-500 hover:to-purple-600 text-cyan-300 hover:text-white border border-cyan-400/30 transition-all duration-300 shadow-md cursor-pointer group">
+                    <svg class="w-5 h-5 transition-transform duration-500 group-hover:rotate-180" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4" />
+                    </svg>
+                </button>
+
+                <!-- Target Language -->
+                <div class="w-full sm:w-5/12 flex items-center gap-2">
+                    <span class="text-xs font-bold text-slate-400 whitespace-nowrap">بو زمانێ:</span>
+                    <select id="target-lang" onchange="handleLanguageChange('target')" class="w-full bg-slate-900/90 border border-cyan-500/40 text-cyan-200 text-sm font-bold rounded-xl px-3.5 py-2.5 focus:outline-none focus:border-cyan-400 transition-colors cursor-pointer">
+                        <option value="ku-badini" selected>کوردیا بادینی (Badini Kurdish)</option>
+                        <option value="en">ئینگلیزی (English)</option>
+                        <option value="ar">عەرەبی (العربية)</option>
+                        <option value="ku-sorani">کوردیا سۆرانی (Sorani Kurdish)</option>
+                        <option value="tr">تورکی (Türkçe)</option>
+                        <option value="de">ئەلمانی (Deutsch)</option>
+                        <option value="fr">فەرەنسی (Français)</option>
+                        <option value="es">ئیسپانی (Español)</option>
+                        <option value="fa">فارسی (فارسی)</option>
+                        <option value="ru">روسی (Русский)</option>
+                        <option value="it">ئیتالی (Italiano)</option>
+                        <option value="nl">هولەندی (Nederlands)</option>
+                        <option value="sv">سویدی (Svenska)</option>
+                        <option value="ja">ژاپۆنی (日本語)</option>
+                        <option value="ko">کۆری (한국어)</option>
+                        <option value="zh">چینی (中文)</option>
+                        <option value="hi">هیندی (हिन्दी)</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Dual Translation Textareas -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+                <!-- Input Card -->
+                <div class="glass-panel rounded-3xl p-5 flex flex-col justify-between min-h-[300px] relative group">
+                    <div class="flex items-center justify-between mb-3 pb-2 border-b border-white/5">
+                        <span class="text-xs font-bold text-slate-400 flex items-center gap-1.5">
+                            <span class="w-2 h-2 rounded-full bg-blue-400"></span>
+                            دەقێ سەرەکی لێرە بنڤیسە
+                        </span>
+                        <div class="flex items-center gap-2">
+                            <button onclick="pasteFromClipboard()" class="text-xs px-2.5 py-1 rounded-lg bg-white/5 hover:bg-white/10 text-slate-300 transition cursor-pointer">پێڤەنان (Paste)</button>
+                            <button onclick="clearText()" class="text-xs px-2.5 py-1 rounded-lg bg-rose-500/10 hover:bg-rose-500/20 text-rose-300 transition cursor-pointer">پاقژکرن</button>
+                        </div>
+                    </div>
+
+                    <textarea id="source-text" oninput="updateCharCount()" placeholder="نڤیسینا خو لێرە بنڤیسە یان پێڤەبنێ دا بو کوردیا بادینی بهێتە وەرگێڕان..." class="w-full flex-1 bg-transparent text-white text-base sm:text-lg leading-relaxed resize-none focus:outline-none placeholder-slate-500"></textarea>
+
+                    <div class="flex items-center justify-between pt-3 mt-2 border-t border-white/5">
+                        <div class="flex items-center gap-2">
+                            <button onclick="speakText('source')" title="گوهداریکرنا دەنگی" class="p-2 rounded-xl bg-white/5 hover:bg-cyan-500/20 text-slate-300 hover:text-cyan-300 transition cursor-pointer">
+                                <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z" />
+                                </svg>
+                            </button>
+                            <span id="char-count" class="text-xs text-slate-500 font-mono">0 / 5000 پیت</span>
+                        </div>
+
+                        <button onclick="translateMainText()" id="translate-btn" class="px-6 py-2.5 rounded-xl font-extrabold text-sm bg-gradient-to-r from-cyan-500 via-blue-600 to-purple-600 hover:from-cyan-400 hover:to-purple-500 text-white shadow-lg shadow-cyan-500/30 hover:shadow-cyan-500/50 transition-all transform active:scale-95 flex items-center gap-2 cursor-pointer">
+                            <span>وەرگێڕە نوکە</span>
+                            <svg class="w-4 h-4 rotate-180" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Output Card -->
+                <div class="glass-panel rounded-3xl p-5 flex flex-col justify-between min-h-[300px] relative border-cyan-500/20">
+                    <!-- Loading Shimmer Overlay -->
+                    <div id="text-loading" class="hidden absolute inset-0 rounded-3xl bg-slate-950/75 backdrop-blur-md z-20 flex flex-col items-center justify-center gap-3">
+                        <div class="w-12 h-12 rounded-full border-4 border-cyan-500/30 border-t-cyan-400 animate-spin"></div>
+                        <p class="text-sm font-bold text-cyan-300 animate-pulse">ژیریا دەستکرد یێ د وەرگێڕیتە سەر کوردیا بادینی...</p>
+                    </div>
+
+                    <div class="flex items-center justify-between mb-3 pb-2 border-b border-white/5">
+                        <span class="text-xs font-bold text-cyan-400 flex items-center gap-1.5">
+                            <span class="w-2 h-2 rounded-full bg-cyan-400 animate-ping"></span>
+                            ئەنجامێ وەرگێڕانێ
+                        </span>
+                        <div class="flex items-center gap-2">
+                            <select id="tone-select" class="text-xs bg-slate-900/90 border border-slate-700 rounded-lg px-2 py-1 text-slate-300 focus:outline-none">
+                                <option value="natural">شێوازێ سروشتی (ئاسایی)</option>
+                                <option value="formal">شێوازێ فەرمی و ئەکادیمی</option>
+                                <option value="friendly">شێوازێ هەڤالینی و گەرم</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div id="target-text" class="w-full flex-1 text-cyan-50 text-base sm:text-lg leading-relaxed overflow-y-auto whitespace-pre-wrap select-all">
+                        <span class="text-slate-500 italic text-sm">ئەنجامێ وەرگێڕانێ دێ لێرە دیاربیت...</span>
+                    </div>
+
+                    <div class="flex items-center justify-between pt-3 mt-2 border-t border-white/5">
+                        <div class="flex items-center gap-2">
+                            <button onclick="speakText('target')" title="گوهداریکرنا وەرگێڕانێ" class="p-2 rounded-xl bg-white/5 hover:bg-cyan-500/20 text-slate-300 hover:text-cyan-300 transition cursor-pointer">
+                                <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z" />
+                                </svg>
+                            </button>
+                            <button onclick="copyResult()" class="px-3.5 py-1.5 rounded-xl bg-cyan-500/15 hover:bg-cyan-500/30 border border-cyan-500/30 text-cyan-200 text-xs font-bold flex items-center gap-1.5 transition cursor-pointer">
+                                <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+                                </svg>
+                                <span>کوپیکرن (Copy)</span>
+                            </button>
+                        </div>
+
+                        <span class="text-[11px] text-slate-400">پشتەڤانیا کوردیا بادینی ب پیتێن عەرەبی</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quick Example Chips -->
+            <div class="glass-panel rounded-2xl p-4">
+                <p class="text-xs font-bold text-slate-400 mb-2.5">نموونێن بلەز بو تاقیکرنێ (کلیک بکە):</p>
+                <div class="flex flex-wrap gap-2">
+                    <button onclick="useExample('en', 'ku-badini', 'Artificial intelligence is transforming the future of software engineering and human communication.')" class="text-xs px-3 py-1.5 rounded-xl bg-slate-800/80 hover:bg-cyan-500/20 border border-slate-700 hover:border-cyan-400/50 text-slate-200 transition cursor-pointer">
+                        🇬🇧 ژیریا دەستکرد و ئەندازیاری
+                    </button>
+                    <button onclick="useExample('ku-badini', 'en', 'سلاڤ و رێز، ئەڤ ئەپلیکەیشنە هاتیە دروست کرن بو خزمەتکرنا زمانێ کوردی و دیالێکتا بادینی.')" class="text-xs px-3 py-1.5 rounded-xl bg-slate-800/80 hover:bg-purple-500/20 border border-slate-700 hover:border-purple-400/50 text-slate-200 transition cursor-pointer">
+                        ☀️ ژ بادینی بو ئینگلیزی
+                    </button>
+                    <button onclick="useExample('ar', 'ku-badini', 'مرحباً بك في تطبيق الترجمة الذكي، نتمنى لك تجربة رائعة ومفيدة في تعلم اللغات.')" class="text-xs px-3 py-1.5 rounded-xl bg-slate-800/80 hover:bg-emerald-500/20 border border-slate-700 hover:border-emerald-400/50 text-slate-200 transition cursor-pointer">
+                        🇮🇶 ژ عەرەبی بو بادینی
+                    </button>
+                    <button onclick="useExample('de', 'ku-badini', 'Guten Morgen! Wie geht es dir heute? Ich freue mich sehr, dich zu sehen.')" class="text-xs px-3 py-1.5 rounded-xl bg-slate-800/80 hover:bg-amber-500/20 border border-slate-700 hover:border-amber-400/50 text-slate-200 transition cursor-pointer">
+                        🇩🇪 ژ ئەلمانی بو بادینی
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- TAB 2: VOICE TRANSLATION (دەنگ)                           -->
+        <!-- ========================================================= -->
+        <section id="section-voice" class="tab-content hidden">
+            <div class="glass-panel rounded-3xl p-6 sm:p-10 text-center max-w-3xl mx-auto relative overflow-hidden">
+                <div class="mb-6">
+                    <h2 class="text-xl sm:text-2xl font-black text-white mb-2">وەرگێڕانا دەنگی یا راستەوخۆ (Voice AI)</h2>
+                    <p class="text-xs sm:text-sm text-slate-400">باخڤە و دەنگێ خو ب شێوەیەکێ ئوتوماتیک ب گوهورە بو نڤیسین و وەرگێڕانا کوردیا بادینی</p>
+                </div>
+
+                <!-- Voice Language Selector -->
+                <div class="flex flex-wrap items-center justify-center gap-3 mb-8">
+                    <div class="flex items-center gap-2 bg-slate-900/80 px-3 py-2 rounded-xl border border-slate-700">
+                        <span class="text-xs text-slate-400">زمانێ ئاخفتنێ:</span>
+                        <select id="voice-source-lang" class="bg-transparent text-sm font-bold text-white focus:outline-none cursor-pointer">
+                            <option value="en-US">ئینگلیزی (English)</option>
+                            <option value="ar-IQ">عەرەبی (العربية)</option>
+                            <option value="tr-TR">تورکی (Türkçe)</option>
+                            <option value="de-DE">ئەلمانی (Deutsch)</option>
+                            <option value="fr-FR">فەرەنسی (Français)</option>
+                            <option value="fa-IR">فارسی (فارسی)</option>
+                        </select>
+                    </div>
+                    <span class="text-cyan-400 font-bold">➔</span>
+                    <div class="flex items-center gap-2 bg-slate-900/80 px-3 py-2 rounded-xl border border-cyan-500/40">
+                        <span class="text-xs text-slate-400">وەرگێڕان بو:</span>
+                        <select id="voice-target-lang" class="bg-transparent text-sm font-bold text-cyan-300 focus:outline-none cursor-pointer">
+                            <option value="ku-badini" selected>کوردیا بادینی</option>
+                            <option value="en">ئینگلیزی (English)</option>
+                            <option value="ar">عەرەبی (العربية)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Interactive Pulsing Microphone Button -->
+                <div class="relative w-28 h-28 mx-auto mb-6 flex items-center justify-center">
+                    <div id="radar-container" class="hidden">
+                        <div class="radar-ring"></div>
+                        <div class="radar-ring"></div>
+                        <div class="radar-ring"></div>
+                    </div>
+                    <button onclick="toggleVoiceRecording()" id="mic-btn" class="relative z-10 w-24 h-24 rounded-full bg-gradient-to-tr from-pink-500 via-purple-600 to-cyan-500 p-[3px] shadow-2xl shadow-purple-500/40 transition-transform hover:scale-105 active:scale-95 cursor-pointer">
+                        <div class="w-full h-full rounded-full bg-slate-950 flex items-center justify-center">
+                            <svg id="mic-icon" class="w-10 h-10 text-cyan-300 transition-colors" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 01-3-3V5a3 3 0 116 0v6a3 3 0 01-3 3z" />
+                            </svg>
+                        </div>
+                    </button>
+                </div>
+
+                <!-- Animated Equalizer Waveform -->
+                <div id="voice-visualizer" class="h-12 flex items-center justify-center gap-1.5 mb-4">
+                    <div class="eq-bar h-3"></div>
+                    <div class="eq-bar h-5"></div>
+                    <div class="eq-bar h-8"></div>
+                    <div class="eq-bar h-4"></div>
+                    <div class="eq-bar h-10"></div>
+                    <div class="eq-bar h-6"></div>
+                    <div class="eq-bar h-9"></div>
+                    <div class="eq-bar h-5"></div>
+                    <div class="eq-bar h-7"></div>
+                    <div class="eq-bar h-4"></div>
+                    <div class="eq-bar h-8"></div>
+                    <div class="eq-bar h-3"></div>
+                </div>
+
+                <p id="voice-status-text" class="text-sm font-bold text-cyan-300 mb-6">کلیک لسەر مایکروفونی بکە بو دەستپێکرنا ئاخفتنێ</p>
+
+                <!-- Voice Transcript & Translation Result -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-right">
+                    <div class="bg-slate-900/70 border border-slate-800 rounded-2xl p-4 min-h-[120px]">
+                        <span class="text-xs font-bold text-slate-400 block mb-2">دەنگێ تومارکری (نڤیسین):</span>
+                        <p id="voice-transcript" class="text-sm text-white leading-relaxed">...</p>
+                    </div>
+                    <div class="bg-slate-900/70 border border-cyan-500/30 rounded-2xl p-4 min-h-[120px]">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-xs font-bold text-cyan-400">وەرگێڕان بو کوردیا بادینی:</span>
+                            <button onclick="copyVoiceResult()" class="text-xs text-cyan-300 hover:underline cursor-pointer">کوپیکرن</button>
+                        </div>
+                        <p id="voice-translation" class="text-sm text-cyan-100 leading-relaxed">...</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- TAB 3: IMAGE / OCR TRANSLATION (وێنە)                     -->
+        <!-- ========================================================= -->
+        <section id="section-image" class="tab-content hidden">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <!-- Image Upload & Laser Scan Preview -->
+                <div class="glass-panel rounded-3xl p-6 flex flex-col justify-between">
+                    <div>
+                        <h3 class="text-lg font-extrabold text-white mb-1">وەرگێڕانا نڤیسینا ناڤ وێنەیان (AI Vision OCR)</h3>
+                        <p class="text-xs text-slate-400 mb-4">وێنەیەکێ پەرتوکەکێ، تابلویەکێ یان بەلگەنامەیەکێ باربکە دا نڤیسینا دناڤدا بهێتە وەرگێڕان بو کوردیا بادینی</p>
+                    </div>
+
+                    <!-- Dropzone -->
+                    <div id="image-dropzone" onclick="document.getElementById('image-input').click()" class="relative border-2 border-dashed border-cyan-500/40 hover:border-cyan-400 rounded-2xl p-6 min-h-[260px] flex flex-col items-center justify-center text-center bg-slate-900/50 hover:bg-slate-900/80 transition-all cursor-pointer overflow-hidden">
+                        <input type="file" id="image-input" accept="image/*" class="hidden" onchange="handleImageUpload(event)">
+                        
+                        <!-- Placeholder prompt -->
+                        <div id="image-placeholder" class="space-y-3">
+                            <div class="w-16 h-16 mx-auto rounded-2xl bg-cyan-500/15 border border-cyan-400/30 flex items-center justify-center text-cyan-300">
+                                <svg class="w-8 h-8" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                                </svg>
+                            </div>
+                            <p class="text-sm font-bold text-white">کلیک بکە یان وێنەیەکێ بکێشە ڤێرێ</p>
+                            <p class="text-xs text-slate-400">پشتەڤانیا JPG, PNG, WEBP دکەت</p>
+                        </div>
+
+                        <!-- Preview Image & Scanning Laser -->
+                        <div id="image-preview-wrapper" class="hidden relative w-full h-full flex items-center justify-center">
+                            <img id="image-preview" src="" alt="Preview" class="max-h-[240px] rounded-xl object-contain shadow-lg">
+                            <!-- Animated Scanning Laser Line -->
+                            <div id="ocr-laser" class="hidden absolute left-0 right-0 h-1 bg-gradient-to-r from-transparent via-cyan-400 to-transparent shadow-[0_0_15px_#06b6d4] animate-scan"></div>
+                        </div>
+                    </div>
+
+                    <div class="mt-4 flex items-center justify-between gap-3">
+                        <select id="image-target-lang" class="bg-slate-900 border border-slate-700 text-xs sm:text-sm font-bold text-cyan-200 rounded-xl px-3 py-2.5 focus:outline-none">
+                            <option value="ku-badini" selected>وەرگێڕە بو کوردیا بادینی</option>
+                            <option value="en">وەرگێڕە بو ئینگلیزی</option>
+                            <option value="ar">وەرگێڕە بو عەرەبی</option>
+                        </select>
+
+                        <button onclick="processImageOCR()" id="ocr-btn" disabled class="px-5 py-2.5 rounded-xl font-bold text-sm bg-gradient-to-r from-cyan-500 to-purple-600 text-white opacity-50 cursor-not-allowed transition-all flex items-center gap-2">
+                            <span>شلوڤەکرن و وەرگێڕان</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- OCR Extracted & Translated Output -->
+                <div class="glass-panel rounded-3xl p-6 flex flex-col justify-between min-h-[340px]">
+                    <div class="flex items-center justify-between pb-3 border-b border-white/10">
+                        <span class="text-sm font-extrabold text-cyan-300">ئەنجامێ خواندنا وێنەی (OCR)</span>
+                        <button onclick="copyOcrResult()" class="text-xs px-3 py-1.5 rounded-lg bg-cyan-500/20 text-cyan-200 hover:bg-cyan-500/30 transition cursor-pointer">کوپیکرن</button>
+                    </div>
+
+                    <div id="ocr-result" class="flex-1 py-4 text-sm sm:text-base text-slate-100 leading-relaxed whitespace-pre-wrap overflow-y-auto">
+                        <span class="text-slate-500 italic">پشتی بارکرنا وێنەی، دەقێ دناڤ وێنەیدا و وەرگێڕانا وی دێ لێرە دیاربیت...</span>
+                    </div>
+
+                    <div class="pt-3 border-t border-white/5 text-[11px] text-slate-400">
+                        ب رێکا تەکنەلۆژیا Gemini Vision AI نڤیسینێن ناڤ وێنەیان ب وردی دهێنە ناسین.
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- TAB 4: DOCUMENT / FILE TRANSLATION (فایل)                 -->
+        <!-- ========================================================= -->
+        <section id="section-file" class="tab-content hidden">
+            <div class="glass-panel rounded-3xl p-6 sm:p-8 max-w-4xl mx-auto">
+                <div class="text-center mb-6">
+                    <h2 class="text-xl sm:text-2xl font-black text-white mb-1">وەرگێڕانا فایل و بەلگەنامەیان</h2>
+                    <p class="text-xs sm:text-sm text-slate-400">فایلێن خو یێن نڤیسینێ (.TXT, .MD, .CSV, .JSON) باربکە دا ب تەمامی بهێنە وەرگێڕان و دابەزاندن</p>
+                </div>
+
+                <!-- File Upload Box -->
+                <div onclick="document.getElementById('doc-input').click()" class="border-2 border-dashed border-emerald-500/40 hover:border-emerald-400 rounded-2xl p-8 text-center bg-slate-900/50 hover:bg-slate-900/80 transition cursor-pointer mb-6">
+                    <input type="file" id="doc-input" accept=".txt,.md,.csv,.json,.html,.xml" class="hidden" onchange="handleFileUpload(event)">
+                    <div class="w-14 h-14 mx-auto mb-3 rounded-2xl bg-emerald-500/15 border border-emerald-400/30 flex items-center justify-center text-emerald-300">
+                        <svg class="w-7 h-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12" />
+                        </svg>
+                    </div>
+                    <p id="selected-file-name" class="text-sm font-bold text-white">فایلەکێ هەلبژێرە یان بکێشە ڤێرێ</p>
+                    <p class="text-xs text-slate-400 mt-1">TXT, MD, JSON, CSV (هەتا 50,000 پیتان)</p>
+                </div>
+
+                <!-- Progress Bar -->
+                <div id="file-progress-container" class="hidden mb-6">
+                    <div class="flex justify-between text-xs font-bold text-emerald-300 mb-1.5">
+                        <span>یێ فایلێ د وەرگێڕیت...</span>
+                        <span id="file-progress-pct">50%</span>
+                    </div>
+                    <div class="w-full h-2.5 bg-slate-800 rounded-full overflow-hidden">
+                        <div id="file-progress-bar" class="h-full bg-gradient-to-r from-emerald-400 to-cyan-500 transition-all duration-500" style="width: 50%"></div>
+                    </div>
+                </div>
+
+                <!-- Controls & Preview -->
+                <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+                    <select id="file-target-lang" class="bg-slate-900 border border-slate-700 text-sm font-bold text-emerald-200 rounded-xl px-4 py-2.5 focus:outline-none">
+                        <option value="ku-badini" selected>وەرگێڕانا فایلی بو کوردیا بادینی</option>
+                        <option value="en">وەرگێڕانا فایلی بو ئینگلیزی</option>
+                        <option value="ar">وەرگێڕانا فایلی بو عەرەبی</option>
+                    </select>
+
+                    <div class="flex items-center gap-2">
+                        <button onclick="translateUploadedFile()" id="translate-file-btn" disabled class="px-5 py-2.5 rounded-xl font-bold text-sm bg-gradient-to-r from-emerald-500 to-cyan-600 text-white opacity-50 cursor-not-allowed transition">
+                            دەستپێکرنا وەرگێڕانا فایلی
+                        </button>
+                        <button onclick="downloadTranslatedFile()" id="download-file-btn" class="hidden px-5 py-2.5 rounded-xl font-bold text-sm bg-purple-600 hover:bg-purple-500 text-white shadow-lg shadow-purple-500/30 transition flex items-center gap-2 cursor-pointer">
+                            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+                            </svg>
+                            <span>دابەزاندنا فایلی</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="bg-slate-950/70 border border-slate-800 rounded-2xl p-4 max-h-[260px] overflow-y-auto">
+                    <pre id="file-output-preview" class="text-xs sm:text-sm text-slate-300 whitespace-pre-wrap font-sans">ناڤەروکا فایلا وەرگێڕای دێ لێرە دیاربیت...</pre>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- TAB 5: SMART BADINI DICTIONARY & PHRASES (فەرهەنگ)         -->
+        <!-- ========================================================= -->
+        <section id="section-dict" class="tab-content hidden space-y-6">
+            <div class="glass-panel rounded-3xl p-6">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+                    <div>
+                        <h2 class="text-xl font-black text-white">فەرهەنگا پەیڤ و دەستەواژەیێن بادینی</h2>
+                        <p class="text-xs text-slate-400">پەیڤێن روژانە، زانستی و پروگرامینگ ب کوردیا بادینی، ئینگلیزی و عەرەبی</p>
+                    </div>
+                    <input type="text" id="dict-search" oninput="filterDictionary()" placeholder="ل پەیڤەکێ بگەڕە..." class="bg-slate-900/90 border border-slate-700 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-cyan-400 w-full sm:w-64">
+                </div>
+
+                <div id="dict-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                    <!-- Dictionary items populated by JS -->
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="w-full border-t border-white/5 py-6 px-4 text-center text-xs text-slate-400 z-10 bg-slate-950/50 backdrop-blur-md">
+        <p class="font-bold text-slate-300 mb-1">
+            وەرگێڕێ بادینی AI • هاتیە دروست کرن ژلایێ <span class="text-cyan-400">ئاراس سندی</span>
+        </p>
+        <p class="text-[11px] text-slate-500">دیزاینکری بو بەلاڤکرنێ لسەر GitHub Pages دگەل پشتەڤانیا Gemini AI</p>
+    </footer>
+
+    <!-- ========================================================= -->
+    <!-- DRAWER: TRANSLATION HISTORY (تومارا وەرگێڕانان)            -->
+    <!-- ========================================================= -->
+    <div id="history-drawer" class="hidden fixed inset-0 z-50 flex justify-end bg-slate-950/70 backdrop-blur-sm">
+        <div class="glass-panel w-full max-w-md h-full p-6 flex flex-col justify-between border-r border-cyan-500/30">
+            <div>
+                <div class="flex items-center justify-between pb-4 border-b border-white/10 mb-4">
+                    <h3 class="text-lg font-black text-white">تومارا وەرگێڕانێن بەرێ</h3>
+                    <button onclick="toggleHistoryDrawer()" class="p-1.5 rounded-lg bg-white/5 text-slate-400 hover:text-white cursor-pointer">✕</button>
+                </div>
+                <div id="history-list" class="space-y-3 overflow-y-auto max-h-[75vh] pr-1">
+                    <p class="text-xs text-slate-500 text-center py-10">هێشتا چ وەرگێڕان نەهاتینە تومارکرن.</p>
+                </div>
+            </div>
+            <button onclick="clearHistory()" class="w-full py-2.5 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 text-rose-300 text-xs font-bold transition cursor-pointer">
+                ژێبرنا هەمی توماران
+            </button>
+        </div>
+    </div>
+
+    <!-- TOAST NOTIFICATION -->
+    <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 hidden px-5 py-3 rounded-2xl bg-slate-900/95 border border-cyan-400/50 text-cyan-200 text-xs sm:text-sm font-bold shadow-2xl shadow-cyan-500/20 flex items-center gap-2.5 transition-all">
+        <span class="w-2.5 h-2.5 rounded-full bg-cyan-400"></span>
+        <span id="toast-message">پەیام</span>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- JAVASCRIPT LOGIC: PARTICLE MOTION, GEMINI AI & FEATURES   -->
+    <!-- ========================================================= -->
+    <script>
+        // ---------------------------------------------------------
+        // 1. EMBEDDED API KEY CONFIGURATION
+        // ---------------------------------------------------------
+        const EMBEDDED_API_KEY = "AQ.Ab8RN6KP4DeTt0yxjR3m0oPwkEosh9Y91r_VEV-waHVda2wvrQ";
+
+        function getActiveApiKey() {
+            return EMBEDDED_API_KEY;
+        }
+
+        // ---------------------------------------------------------
+        // 2. GEMINI API CALL WITH EXPONENTIAL BACKOFF
+        // ---------------------------------------------------------
+        async function callGeminiAPI(promptText, imageBase64 = null, imageMimeType = null) {
+            const apiKey = getActiveApiKey();
+            const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${apiKey}`;
+
+            const parts = [{ text: promptText }];
+            if (imageBase64 && imageMimeType) {
+                parts.push({
+                    inlineData: {
+                        mimeType: imageMimeType,
+                        data: imageBase64
+                    }
+                });
+            }
+
+            const payload = {
+                contents: [{ parts: parts }]
+            };
+
+            const delays = [1000, 2000, 4000, 8000, 16000];
+            for (let attempt = 0; attempt <= delays.length; attempt++) {
+                try {
+                    const response = await fetch(url, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(payload)
+                    });
+
+                    if (!response.ok) {
+                        const errData = await response.json().catch(() => ({}));
+                        throw new Error(errData.error?.message || `HTTP Error ${response.status}`);
+                    }
+
+                    const data = await response.json();
+                    const resultText = data.candidates?.[0]?.content?.parts?.[0]?.text;
+                    if (!resultText) throw new Error("چ بەرسڤ ژ ژیریا دەستکرد نەهاتن.");
+                    return resultText.trim();
+                } catch (error) {
+                    if (attempt === delays.length) {
+                        throw error;
+                    }
+                    await new Promise(res => setTimeout(res, delays[attempt]));
+                }
+            }
+        }
+
+        // ---------------------------------------------------------
+        // 3. LANGUAGE NAMES & SYSTEM PROMPT BUILDER
+        // ---------------------------------------------------------
+        const langMap = {
+            'auto': 'Auto-detected language',
+            'ku-badini': 'Kurdish Badini dialect (کوردیا بادینی ب پیتێن عەرەبی - دەڤەرا بەهدینان/دهۆک و زاخۆ)',
+            'ku-sorani': 'Kurdish Sorani dialect (کوردیا سۆرانی)',
+            'en': 'English',
+            'ar': 'Arabic (العربية)',
+            'tr': 'Turkish (Türkçe)',
+            'de': 'German (Deutsch)',
+            'fr': 'French (Français)',
+            'es': 'Spanish (Español)',
+            'fa': 'Persian (فارسی)',
+            'ru': 'Russian (Русский)',
+            'it': 'Italian (Italiano)',
+            'nl': 'Dutch (Nederlands)',
+            'sv': 'Swedish (Svenska)',
+            'ja': 'Japanese (日本語)',
+            'ko': 'Korean (한국어)',
+            'zh': 'Chinese (中文)',
+            'hi': 'Hindi (हिन्दी)'
+        };
+
+        function buildTranslationPrompt(text, sourceCode, targetCode, tone = 'natural') {
+            const sourceName = langMap[sourceCode] || sourceCode;
+            const targetName = langMap[targetCode] || targetCode;
+
+            let toneInstruction = "Use a natural, fluent, and accurate tone.";
+            if (tone === 'formal') toneInstruction = "Use a formal, academic, and respectful tone.";
+            if (tone === 'friendly') toneInstruction = "Use a warm, friendly, and conversational everyday tone.";
+
+            let badiniRule = "";
+            if (targetCode === 'ku-badini') {
+                badiniRule = "CRITICAL RULE: Translate strictly into authentic Badini Kurdish (Bahdini dialect spoken in Duhok and Zakho) written in standard Kurdish Arabic script (پیتێن عەرەبی یێن کوردی). Do NOT use Sorani words (like دەکەم, ئێستا, چۆنیت); instead use authentic Badini vocabulary (like دکەم، نوکە، چاوانی، چەوا، هاتیە، دێ، یێ/یا).";
+            }
+
+            return `You are an expert professional translator specializing in Badini Kurdish and world languages.
+Translate the following text from ${sourceName} into ${targetName}.
+${badiniRule}
+${toneInstruction}
+Output ONLY the translated text without any explanations, notes, or markdown quotes.
+
+Text to translate:
+${text}`;
+        }
+
+        // ---------------------------------------------------------
+        // 4. UI TABS & NAVIGATION
+        // ---------------------------------------------------------
+        function switchTab(tabName) {
+            const tabs = ['text', 'voice', 'image', 'file', 'dict'];
+            tabs.forEach(t => {
+                const sec = document.getElementById(`section-${t}`);
+                const btn = document.getElementById(`tab-btn-${t}`);
+                if (t === tabName) {
+                    sec.classList.remove('hidden');
+                    btn.classList.add('bg-gradient-to-r', 'from-cyan-500', 'to-blue-600', 'text-white', 'shadow-lg', 'shadow-cyan-500/30');
+                    btn.classList.remove('text-slate-300', 'hover:bg-white/5');
+                } else {
+                    sec.classList.add('hidden');
+                    btn.classList.remove('bg-gradient-to-r', 'from-cyan-500', 'to-blue-600', 'text-white', 'shadow-lg', 'shadow-cyan-500/30');
+                    btn.classList.add('text-slate-300', 'hover:bg-white/5');
+                }
+            });
+        }
+
+        // ---------------------------------------------------------
+        // 5. TEXT TRANSLATION LOGIC
+        // ---------------------------------------------------------
+        function updateCharCount() {
+            const input = document.getElementById('source-text');
+            if (input.value.length > 5000) {
+                input.value = input.value.substring(0, 5000);
+            }
+            document.getElementById('char-count').textContent = `${input.value.length} / 5000 پیت`;
+        }
+
+        function handleLanguageChange(changedSide) {
+            const src = document.getElementById('source-lang');
+            const tgt = document.getElementById('target-lang');
+            if (src.value !== 'auto' && src.value === tgt.value) {
+                if (changedSide === 'source') {
+                    tgt.value = src.value === 'ku-badini' ? 'en' : 'ku-badini';
+                } else {
+                    src.value = tgt.value === 'ku-badini' ? 'en' : 'ku-badini';
+                }
+            }
+        }
+
+        function swapLanguages() {
+            const srcSelect = document.getElementById('source-lang');
+            const tgtSelect = document.getElementById('target-lang');
+            const srcText = document.getElementById('source-text');
+            const tgtDiv = document.getElementById('target-text');
+
+            if (srcSelect.value === 'auto') {
+                srcSelect.value = tgtSelect.value;
+                tgtSelect.value = 'ku-badini';
+            } else {
+                const tempLang = srcSelect.value;
+                srcSelect.value = tgtSelect.value;
+                tgtSelect.value = tempLang;
+            }
+
+            const currentResult = tgtDiv.innerText.trim();
+            if (currentResult && !currentResult.includes('ئەنجامێ وەرگێڕانێ دێ لێرە دیاربیت')) {
+                srcText.value = currentResult;
+                tgtDiv.innerHTML = '<span class="text-slate-500 italic text-sm">ئەنجامێ وەرگێڕانێ دێ لێرە دیاربیت...</span>';
+                updateCharCount();
+            }
+            showToast("ئاراستێ زمانان هاتە گوهۆڕین");
+        }
+
+        async function translateMainText() {
+            const text = document.getElementById('source-text').value.trim();
+            if (!text) {
+                showToast("هیڤیە دەقەکێ بنڤیسە بو وەرگێڕانێ!");
+                return;
+            }
+
+            const sourceCode = document.getElementById('source-lang').value;
+            const targetCode = document.getElementById('target-lang').value;
+            const tone = document.getElementById('tone-select').value;
+            const loadingEl = document.getElementById('text-loading');
+            const targetEl = document.getElementById('target-text');
+
+            loadingEl.classList.remove('hidden');
+
+            try {
+                const prompt = buildTranslationPrompt(text, sourceCode, targetCode, tone);
+                const translated = await callGeminiAPI(prompt);
+                targetEl.textContent = translated;
+                addToHistory(text, translated, sourceCode, targetCode);
+                showToast("وەرگێڕان ب سەرکەفتیانە ب دوماهیک هات!");
+            } catch (err) {
+                targetEl.innerHTML = `<span class="text-rose-400 text-sm">خەلەتیەک رویدا: ${err.message}</span>`;
+                showToast("خەلەتی د پەیوەندیێ دا رویدا");
+            } finally {
+                loadingEl.classList.add('hidden');
+            }
+        }
+
+        function useExample(src, tgt, sampleText) {
+            document.getElementById('source-lang').value = src;
+            document.getElementById('target-lang').value = tgt;
+            document.getElementById('source-text').value = sampleText;
+            updateCharCount();
+            translateMainText();
+        }
+
+        async function pasteFromClipboard() {
+            try {
+                const text = await navigator.clipboard.readText();
+                document.getElementById('source-text').value = text;
+                updateCharCount();
+                showToast("دەق هاتە پێڤەنان");
+            } catch (e) {
+                showToast("ب رێکا کیبۆردی (Ctrl+V) پێڤەبنێ");
+            }
+        }
+
+        function clearText() {
+            document.getElementById('source-text').value = '';
+            document.getElementById('target-text').innerHTML = '<span class="text-slate-500 italic text-sm">ئەنجامێ وەرگێڕانێ دێ لێرە دیاربیت...</span>';
+            updateCharCount();
+        }
+
+        function copyToClipboardFallback(text) {
+            const textarea = document.createElement('textarea');
+            textarea.value = text;
+            textarea.style.position = 'fixed';
+            textarea.style.opacity = '0';
+            document.body.appendChild(textarea);
+            textarea.select();
+            try {
+                document.execCommand('copy');
+                showToast("هاتە کوپیکرن بو کلیپبۆردی!");
+            } catch (err) {
+                showToast("کوپیکرن سەرنەکەفت");
+            }
+            document.body.removeChild(textarea);
+        }
+
+        function copyResult() {
+            const text = document.getElementById('target-text').innerText.trim();
+            if (!text || text.includes('ئەنجامێ وەرگێڕانێ دێ لێرە دیاربیت')) {
+                showToast("چ دەق نینە بو کوپیکرنێ");
+                return;
+            }
+            copyToClipboardFallback(text);
+        }
+
+        function speakText(side) {
+            if (!('speechSynthesis' in window)) {
+                showToast("بەراوزەرێ تە پشتەڤانیا خواندنا دەنگی ناکەت");
+                return;
+            }
+            window.speechSynthesis.cancel();
+            const text = side === 'source'
+                ? document.getElementById('source-text').value.trim()
+                : document.getElementById('target-text').innerText.trim();
+
+            if (!text || text.includes('ئەنجامێ وەرگێڕانێ دێ لێرە دیاربیت')) return;
+
+            const langCode = side === 'source'
+                ? document.getElementById('source-lang').value
+                : document.getElementById('target-lang').value;
+
+            const utterance = new SpeechSynthesisUtterance(text);
+            if (langCode === 'ku-badini' || langCode === 'ku-sorani' || langCode === 'ar') {
+                utterance.lang = 'ar-SA';
+            } else {
+                utterance.lang = langCode === 'auto' ? 'en-US' : langCode;
+            }
+            utterance.rate = 0.95;
+            window.speechSynthesis.speak(utterance);
+            showToast("یێ دەقی د خوینیت...");
+        }
+
+        // ---------------------------------------------------------
+        // 6. VOICE RECOGNITION & TRANSLATION
+        // ---------------------------------------------------------
+        let recognition = null;
+        let isRecording = false;
+        let eqInterval = null;
+
+        function toggleVoiceRecording() {
+            const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+            if (!SpeechRecognition) {
+                showToast("بەراوزەرێ تە پشتەڤانیا تومارکرنا دەنگی ناکەت (Chrome بکاربینە)");
+                return;
+            }
+
+            if (isRecording && recognition) {
+                recognition.stop();
+                return;
+            }
+
+            recognition = new SpeechRecognition();
+            recognition.lang = document.getElementById('voice-source-lang').value;
+            recognition.interimResults = true;
+            recognition.continuous = false;
+
+            const statusText = document.getElementById('voice-status-text');
+            const radar = document.getElementById('radar-container');
+            const transcriptEl = document.getElementById('voice-transcript');
+            const translationEl = document.getElementById('voice-translation');
+
+            recognition.onstart = () => {
+                isRecording = true;
+                radar.classList.remove('hidden');
+                statusText.textContent = "گوهێ خو ددەتە تە... نوکە باخڤە";
+                statusText.classList.add('text-pink-400');
+                startEqualizerAnimation();
+            };
+
+            recognition.onresult = (event) => {
+                let finalTranscript = '';
+                for (let i = event.resultIndex; i < event.results.length; i++) {
+                    finalTranscript += event.results[i][0].transcript;
+                }
+                transcriptEl.textContent = finalTranscript;
+            };
+
+            recognition.onerror = (event) => {
+                statusText.textContent = "خەلەتی د مایکروفونی دا: " + event.error;
+                stopVoiceUI();
+            };
+
+            recognition.onend = async () => {
+                stopVoiceUI();
+                const spokenText = transcriptEl.textContent.trim();
+                if (spokenText && spokenText !== '...') {
+                    statusText.textContent = "یێ دەنگێ تە د وەرگێڕیت...";
+                    translationEl.textContent = "چاڤەڕێ بە...";
+                    try {
+                        const targetLang = document.getElementById('voice-target-lang').value;
+                        const prompt = buildTranslationPrompt(spokenText, 'auto', targetLang, 'natural');
+                        const result = await callGeminiAPI(prompt);
+                        translationEl.textContent = result;
+                        statusText.textContent = "وەرگێڕانا دەنگی ب دوماهیک هات!";
+                        addToHistory(spokenText, result, 'voice', targetLang);
+                    } catch (err) {
+                        translationEl.textContent = "خەلەتی: " + err.message;
+                    }
+                } else {
+                    statusText.textContent = "کلیک لسەر مایکروفونی بکە بو دەستپێکرنا ئاخفتنێ";
+                }
+            };
+
+            recognition.start();
+        }
+
+        function stopVoiceUI() {
+            isRecording = false;
+            document.getElementById('radar-container').classList.add('hidden');
+            document.getElementById('voice-status-text').classList.remove('text-pink-400');
+            clearInterval(eqInterval);
+            document.querySelectorAll('.eq-bar').forEach(bar => bar.style.height = '14px');
+        }
+
+        function startEqualizerAnimation() {
+            const bars = document.querySelectorAll('.eq-bar');
+            eqInterval = setInterval(() => {
+                bars.forEach(bar => {
+                    const randomH = Math.floor(Math.random() * 34) + 8;
+                    bar.style.height = `${randomH}px`;
+                });
+            }, 140);
+        }
+
+        function copyVoiceResult() {
+            const text = document.getElementById('voice-translation').innerText.trim();
+            if (text && text !== '...' && text !== 'چاڤەڕێ بە...') {
+                copyToClipboardFallback(text);
+            }
+        }
+
+        // ---------------------------------------------------------
+        // 7. IMAGE / OCR VISION TRANSLATION
+        // ---------------------------------------------------------
+        let uploadedImageBase64 = null;
+        let uploadedImageMime = null;
+
+        function handleImageUpload(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+
+            uploadedImageMime = file.type;
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const fullDataUrl = e.target.result;
+                uploadedImageBase64 = fullDataUrl.split(',')[1];
+
+                document.getElementById('image-placeholder').classList.add('hidden');
+                document.getElementById('image-preview-wrapper').classList.remove('hidden');
+                document.getElementById('image-preview').src = fullDataUrl;
+
+                const ocrBtn = document.getElementById('ocr-btn');
+                ocrBtn.disabled = false;
+                ocrBtn.classList.remove('opacity-50', 'cursor-not-allowed');
+                ocrBtn.classList.add('cursor-pointer', 'hover:shadow-lg');
+            };
+            reader.readAsDataURL(file);
+        }
+
+        async function processImageOCR() {
+            if (!uploadedImageBase64) return;
+
+            const laser = document.getElementById('ocr-laser');
+            const resultBox = document.getElementById('ocr-result');
+            const targetCode = document.getElementById('image-target-lang').value;
+            const targetName = langMap[targetCode] || targetCode;
+
+            laser.classList.remove('hidden');
+            resultBox.innerHTML = '<span class="text-cyan-300 animate-pulse">ژیریا دەستکرد یێ نڤیسینا دناڤ وێنەیدا د خوینیت و د وەرگێڕیت...</span>';
+
+            try {
+                const prompt = `Extract all visible text from this image accurately, then translate it into ${targetName}.
+If translating to Badini Kurdish, strictly use authentic Bahdini dialect (Duhok/Zakho) in Arabic script.
+Format the response cleanly with two sections:
+1. نڤیسینا دناڤ وێنەیدا (Extracted Text):
+[extracted text]
+
+2. وەرگێڕان (Translation):
+[translated text]`;
+
+                const output = await callGeminiAPI(prompt, uploadedImageBase64, uploadedImageMime);
+                resultBox.textContent = output;
+                showToast("وێنە ب سەرکەفتیانە هاتە خواندن و وەرگێڕان!");
+            } catch (err) {
+                resultBox.innerHTML = `<span class="text-rose-400">خەلەتی د خواندنا وێنەیدا: ${err.message}</span>`;
+            } finally {
+                laser.classList.add('hidden');
+            }
+        }
+
+        function copyOcrResult() {
+            const text = document.getElementById('ocr-result').innerText.trim();
+            if (text && !text.includes('پشتی بارکرنا وێنەی')) {
+                copyToClipboardFallback(text);
+            }
+        }
+
+        // ---------------------------------------------------------
+        // 8. FILE UPLOAD & TRANSLATION
+        // ---------------------------------------------------------
+        let uploadedFileContent = "";
+        let uploadedFileName = "translated.txt";
+        let translatedFileResult = "";
+
+        function handleFileUpload(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+
+            uploadedFileName = file.name;
+            document.getElementById('selected-file-name').textContent = `فایلا هەلبژارتی: ${file.name}`;
+
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                uploadedFileContent = e.target.result;
+                if (uploadedFileContent.length > 50000) {
+                    uploadedFileContent = uploadedFileContent.substring(0, 50000);
+                    showToast("بتنێ 50,000 پیتێن دەستپێکێ هاتنە وەرگرتن");
+                }
+                const btn = document.getElementById('translate-file-btn');
+                btn.disabled = false;
+                btn.classList.remove('opacity-50', 'cursor-not-allowed');
+                btn.classList.add('cursor-pointer');
+                document.getElementById('file-output-preview').textContent = uploadedFileContent.substring(0, 1500) + (uploadedFileContent.length > 1500 ? "\n... [پشکەکا فایلێ]" : "");
+            };
+            reader.readAsText(file);
+        }
+
+        async function translateUploadedFile() {
+            if (!uploadedFileContent) return;
+
+            const progressContainer = document.getElementById('file-progress-container');
+            const progressBar = document.getElementById('file-progress-bar');
+            const progressPct = document.getElementById('file-progress-pct');
+            const previewEl = document.getElementById('file-output-preview');
+            const downloadBtn = document.getElementById('download-file-btn');
+            const targetCode = document.getElementById('file-target-lang').value;
+
+            progressContainer.classList.remove('hidden');
+            progressBar.style.width = '35%';
+            progressPct.textContent = '35%';
+
+            try {
+                const prompt = buildTranslationPrompt(uploadedFileContent, 'auto', targetCode, 'natural');
+                progressBar.style.width = '75%';
+                progressPct.textContent = '75%';
+
+                translatedFileResult = await callGeminiAPI(prompt);
+
+                progressBar.style.width = '100%';
+                progressPct.textContent = '100%';
+                previewEl.textContent = translatedFileResult;
+                downloadBtn.classList.remove('hidden');
+                showToast("فایل ب تەمامی هاتە وەرگێڕان!");
+            } catch (err) {
+                previewEl.textContent = "خەلەتی د وەرگێڕانا فایلیدا: " + err.message;
+            } finally {
+                setTimeout(() => progressContainer.classList.add('hidden'), 1500);
+            }
+        }
+
+        function downloadTranslatedFile() {
+            if (!translatedFileResult) return;
+            const blob = new Blob([translatedFileResult], { type: 'text/plain;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `Badini_AI_${uploadedFileName}`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+        }
+
+        // ---------------------------------------------------------
+        // 9. BADINI DICTIONARY & PHRASES
+        // ---------------------------------------------------------
+        const badiniDictionary = [
+            { badini: "سلاڤ و رێز", en: "Hello and greetings", ar: "تحية وسلام", cat: "روژانە" },
+            { badini: "سوپاس بو تە", en: "Thank you", ar: "شكراً لك", cat: "روژانە" },
+            { badini: "چاوانی؟ باشی؟", en: "How are you? Are you well?", ar: "كيف حالك؟ هل أنت بخير؟", cat: "روژانە" },
+            { badini: "ئەز گەلەک کەیفخوشم", en: "I am very happy", ar: "أنا سعيد جداً", cat: "هەست" },
+            { badini: "ژیریا دەستکرد", en: "Artificial Intelligence", ar: "الذكاء الاصطناعي", cat: "تەکنەلۆژیا" },
+            { badini: "پروگرامسازی", en: "Programming", ar: "البرمجة", cat: "تەکنەلۆژیا" },
+            { badini: "پێشکەفتن و زانست", en: "Progress and science", ar: "التقدم والعلم", cat: "زانست" },
+            { badini: "بەردەوام بە د کارێ خودا", en: "Keep going in your work", ar: "استمر في عملك", cat: "هاندان" },
+            { badini: "هیڤیا سەرکەفتنێ بو تە دخوازم", en: "I wish you success", ar: "أتمنى لك التوفيق", cat: "هاندان" }
+        ];
+
+        function renderDictionary(items) {
+            const grid = document.getElementById('dict-grid');
+            grid.innerHTML = items.map(item => `
+                <div class="tilt-card bg-slate-900/75 border border-slate-800 rounded-2xl p-4 flex flex-col justify-between gap-2">
+                    <div class="flex items-center justify-between">
+                        <span class="text-[11px] px-2 py-0.5 rounded-md bg-cyan-500/15 text-cyan-300 font-bold">${item.cat}</span>
+                        <button onclick="copyToClipboardFallback('${item.badini}')" class="text-xs text-slate-400 hover:text-cyan-300 cursor-pointer">کوپی</button>
+                    </div>
+                    <h4 class="text-base font-extrabold text-white mt-1">${item.badini}</h4>
+                    <p class="text-xs text-cyan-200/80 font-mono" dir="ltr">${item.en}</p>
+                    <p class="text-xs text-slate-400">${item.ar}</p>
+                </div>
+            `).join('');
+        }
+
+        function filterDictionary() {
+            const q = document.getElementById('dict-search').value.toLowerCase().trim();
+            const filtered = badiniDictionary.filter(d =>
+                d.badini.includes(q) || d.en.toLowerCase().includes(q) || d.ar.includes(q) || d.cat.includes(q)
+            );
+            renderDictionary(filtered);
+        }
+
+        // ---------------------------------------------------------
+        // 10. HISTORY DRAWER & TOAST NOTIFICATIONS
+        // ---------------------------------------------------------
+        let translationHistory = JSON.parse(localStorage.getItem('aras_badini_history') || '[]');
+
+        function addToHistory(src, tgt, srcLang, tgtLang) {
+            translationHistory.unshift({
+                src: src.substring(0, 120),
+                tgt: tgt.substring(0, 120),
+                time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+            });
+            if (translationHistory.length > 25) translationHistory.pop();
+            localStorage.setItem('aras_badini_history', JSON.stringify(translationHistory));
+            updateHistoryUI();
+        }
+
+        function updateHistoryUI() {
+            document.getElementById('history-count-badge').textContent = translationHistory.length;
+            const list = document.getElementById('history-list');
+            if (translationHistory.length === 0) {
+                list.innerHTML = '<p class="text-xs text-slate-500 text-center py-10">هێشتا چ وەرگێڕان نەهاتینە تومارکرن.</p>';
+                return;
+            }
+            list.innerHTML = translationHistory.map(item => `
+                <div class="bg-slate-900/90 border border-slate-800 rounded-xl p-3 space-y-1.5">
+                    <div class="flex justify-between text-[10px] text-slate-500">
+                        <span>وەرگێڕان</span>
+                        <span>${item.time}</span>
+                    </div>
+                    <p class="text-xs text-slate-300 line-clamp-2">${item.src}</p>
+                    <p class="text-xs text-cyan-300 font-bold line-clamp-2">${item.tgt}</p>
+                </div>
+            `).join('');
+        }
+
+        function toggleHistoryDrawer() {
+            document.getElementById('history-drawer').classList.toggle('hidden');
+        }
+
+        function clearHistory() {
+            translationHistory = [];
+            localStorage.removeItem('aras_badini_history');
+            updateHistoryUI();
+            showToast("تومارا وەرگێڕانان هاتە پاقژکرن");
+        }
+
+        let toastTimer = null;
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-message').textContent = msg;
+            toast.classList.remove('hidden');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.classList.add('hidden');
+            }, 3000);
+        }
+
+        // ---------------------------------------------------------
+        // 11. ANIMATED PARTICLE BACKGROUND & INITIALIZATION
+        // ---------------------------------------------------------
+        function initParticles() {
+            const canvas = document.getElementById('particle-canvas');
+            const ctx = canvas.getContext('2d');
+            let particles = [];
+
+            function resize() {
+                canvas.width = window.innerWidth;
+                canvas.height = window.innerHeight;
+            }
+            window.addEventListener('resize', resize);
+            resize();
+
+            const count = Math.min(55, Math.floor(window.innerWidth / 25));
+            for (let i = 0; i < count; i++) {
+                particles.push({
+                    x: Math.random() * canvas.width,
+                    y: Math.random() * canvas.height,
+                    vx: (Math.random() - 0.5) * 0.45,
+                    vy: (Math.random() - 0.5) * 0.45,
+                    r: Math.random() * 2 + 1
+                });
+            }
+
+            function animate() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                for (let i = 0; i < particles.length; i++) {
+                    const p = particles[i];
+                    p.x += p.vx;
+                    p.y += p.vy;
+
+                    if (p.x < 0 || p.x > canvas.width) p.vx *= -1;
+                    if (p.y < 0 || p.y > canvas.height) p.vy *= -1;
+
+                    ctx.beginPath();
+                    ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+                    ctx.fillStyle = 'rgba(6, 182, 212, 0.45)';
+                    ctx.fill();
+
+                    for (let j = i + 1; j < particles.length; j++) {
+                        const p2 = particles[j];
+                        const dist = Math.hypot(p.x - p2.x, p.y - p2.y);
+                        if (dist < 130) {
+                            ctx.beginPath();
+                            ctx.moveTo(p.x, p.y);
+                            ctx.lineTo(p2.x, p2.y);
+                            ctx.strokeStyle = `rgba(139, 92, 246, ${0.18 * (1 - dist / 130)})`;
+                            ctx.lineWidth = 0.8;
+                            ctx.stroke();
+                        }
+                    }
+                }
+                requestAnimationFrame(animate);
+            }
+            animate();
+        }
+
+        window.onload = function() {
+            initParticles();
+            renderDictionary(badiniDictionary);
+            updateHistoryUI();
+        };
+    </script>
+</body>
+</html>
